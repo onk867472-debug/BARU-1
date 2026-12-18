@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katrol Nilai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#14213d">
+</head>
+<body>
+<header class="top">
+  <h1>Katrol Nilai</h1>
+  <p>Tempel daftar nilai, pilih metode, lihat hasilnya sebelum diekspor.</p>
+  <button id="theme" class="ghost" type="button" aria-label="Ganti tema">Tema</button>
+</header>
+
+<main class="layout">
+  <section class="panel" aria-labelledby="h-input">
+    <h2>Identitas laporan</h2>
+    <div class="params">
+      <label>Sekolah<input id="sekolah" type="text" autocomplete="off"></label>
+      <label>Mata pelajaran<input id="mapel" type="text" autocomplete="off"></label>
+      <label>Kelas<input id="kelas" type="text" autocomplete="off"></label>
+      <label>Guru<input id="guru" type="text" autocomplete="off"></label>
+    </div>
+    <h2 id="h-input">1. Data nilai</h2>
+    <textarea id="data" rows="12" spellcheck="false" placeholder="Budi;62&#10;Siti;78&#10;Rina 55"></textarea>
+    <p class="hint">Satu siswa per baris: nama lalu nilai (0–100), dipisah titik koma, koma, tab, atau spasi.</p>
+    <div class="row">
+      <label class="file ghost">Impor CSV<input id="file" type="file" accept=".csv,.txt" hidden></label>
+      <button id="sample" class="ghost" type="button">Isi contoh</button>
+      <button id="clear" class="ghost" type="button">Kosongkan</button>
+      <button id="saveproj" class="ghost" type="button">Simpan proyek</button>
+      <label class="file ghost">Muat proyek<input id="loadproj" type="file" accept=".json" hidden></label>
+    </div>
+    <p id="err" class="err" role="alert"></p>
+
+    <h2>2. Metode</h2>
+    <select id="method" aria-label="Metode katrol"></select>
+    <p id="desc" class="hint"></p>
+    <div id="params" class="params"></div>
+    <div class="params">
+      <label>KKM kelulusan<input id="kkm" type="number" min="0" max="100" value="75"></label>
+      <label>Desimal
+        <select id="dec"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+      </label>
+    </div>
+  </section>
+
+  <section class="panel wide" aria-labelledby="h-out">
+    <div id="printhead" class="printhead"></div>
+    <h2 id="h-out">3. Hasil</h2>
+    <div id="stats" class="stats"></div>
+    <div id="hist" class="hist" aria-label="Sebaran nilai sebelum dan sesudah"></div>
+    <div class="row end">
+      <button id="copy" class="ghost" type="button">Salin tabel</button>
+      <button id="print" class="ghost" type="button">Cetak</button>
+      <button id="csv" type="button">Unduh CSV</button>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Nama</th><th class="n">Awal</th><th class="n">Baru</th><th class="n">Selisih</th><th>Predikat</th><th>Status</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="6" class="empty">Belum ada data. Tempel nilai di kiri atau klik “Isi contoh”.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="js/curve.js"></script>
+<script src="js/app.js"></script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>

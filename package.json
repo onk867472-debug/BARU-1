@@ -1,0 +1,10 @@
+{
+  "name": "katrol-nilai",
+  "version": "1.0.0",
+  "description": "Aplikasi katrol nilai: 6 metode, statistik, histogram, ekspor CSV.",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node tests/curve.test.js"
+  },
+  "license": "MIT"
+}
