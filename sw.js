@@ -1,4 +1,4 @@
-const CACHE = "katrol-v2";
+const CACHE = "katrol-v3";
 const FILES = ["./", "index.html", "css/style.css", "js/curve.js", "js/app.js", "icon.svg", "manifest.webmanifest"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== CACHE).map((x) => caches.delete(x)))).then(() => self.clients.claim())));

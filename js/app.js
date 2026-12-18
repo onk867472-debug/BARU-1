@@ -60,7 +60,7 @@
     $("hist").innerHTML = ha.map((x, i) => `<div class="hb"><span>${x.label}</span><div>
       <div class="bar a" style="width:${(x.count / mx) * 85}%" title="Awal: ${x.count}"><i>${x.count}</i></div>
       <div class="bar b" style="width:${(hb[i].count / mx) * 85}%" title="Baru: ${hb[i].count}"><i>${hb[i].count}</i></div></div></div>`).join("") +
-      '<p class="hint">Abu-abu: nilai awal. Kuning: nilai baru.</p>';
+      '<p class="hint">Biru: nilai awal. Emas: nilai baru.</p>';
     save();
   }
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -100,7 +100,7 @@
   $("print").onclick = () => window.print();
   $("theme").onclick = () => {
     const r = document.documentElement;
-    r.dataset.theme = r.dataset.theme === "dark" ? "" : "dark"; save();
+    r.dataset.theme = r.dataset.theme === "light" ? "" : "light"; save();
   };
 
   function restore(s) {
